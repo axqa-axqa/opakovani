@@ -47,10 +47,22 @@ nav button{font:600 clamp(.78rem,3.3vw,.92rem) var(--body);color:var(--muted);ba
 textarea{width:100%;min-height:90px;font:.8rem var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
 .ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px;font-size:.92rem}
 .ref span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted var(--line);padding-block:2px}
+.ref.one{grid-template-columns:1fr}
 .ref b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
 details.sheet{border-top:1px solid var(--line);padding-top:10px}
 details.sheet summary{cursor:pointer;font-family:var(--display);font-weight:600}
 details.sheet>div{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+details.sheet .legend{margin-top:10px}
+details.sheet h3{font-size:.95rem;margin-top:6px}
+.tablewrap{overflow-x:auto}
+table.ends{border-collapse:collapse;width:100%;font-size:.88rem}
+table.ends th{font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.ends td{padding:6px 4px;border-bottom:1px solid var(--line);font-family:var(--body);font-weight:600;font-size:.9rem;vertical-align:top;white-space:nowrap}
+table.ends td:first-child{font-family:var(--body);font-weight:600;font-size:.9rem}
+table.ends td:first-child span{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+table.ends tr.grp td{font-family:var(--display);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--sunk);padding-block:4px}
+table.ends td:nth-child(2),table.ends td:nth-child(4),table.ends td:nth-child(6){background:color-mix(in srgb,var(--sunk) 45%,transparent)}
+table.ends tr.grp td{background:var(--sunk)}
 nav button[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
 section{display:flex;flex-direction:column;gap:14px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -214,14 +226,60 @@ input[type=text],select{font:1rem var(--body);color:var(--ink);background:var(--
         <button class="btn ghost" type="button" id="padyNext">Otra</button>
       </form>
       <div id="padyFb"></div>
-      <details>
-        <summary class="small" style="cursor:pointer;color:var(--blue);font-weight:600">Chuleta de casos</summary>
-        <div class="legend" style="margin-top:10px">
+      <details class="sheet">
+        <summary>Acordeón: preposiciones y casos</summary>
+        <div class="legend">
           <div><strong>Genitiv</strong>do, z, u, bez, od, vedle</div>
           <div><strong>Dativ</strong>k, proti, díky</div>
           <div><strong>Akuzativ</strong>na (kam?), pro, za, v + día</div>
           <div><strong>Lokál</strong>v, na (kde?), o, po</div>
           <div><strong>Instrumentál</strong>s, před, pod, nad, mezi</div>
+        </div>
+      </details>
+      <details class="sheet">
+        <summary>Acordeón: terminaciones por caso</summary>
+        <div>
+          <p class="small muted">Cómo cambia el final del sustantivo en singular. «=» significa que queda igual que el nominativo.</p>
+          <div class="tablewrap"><table class="ends">
+            <thead><tr><th>Tipo</th><th>Gen.</th><th>Dat.</th><th>Akuz.</th><th>Lok.</th><th>Instr.</th></tr></thead>
+            <tbody>
+              <tr class="grp"><td colspan="6">Femenino</td></tr>
+              <tr><td>-a<span>žena, škola</span></td><td>-y</td><td>-ě/-e</td><td>-u</td><td>-ě/-e</td><td>-ou</td></tr>
+              <tr><td>-e<span>práce, restaurace</span></td><td>-e</td><td>-i</td><td>-i</td><td>-i</td><td>-í</td></tr>
+              <tr><td>consonante<span>kancelář, tramvaj</span></td><td>-e/-ě</td><td>-i</td><td>=</td><td>-i</td><td>-í</td></tr>
+              <tr class="grp"><td colspan="6">Masculino inanimado</td></tr>
+              <tr><td>duro<span>obchod, park</span></td><td>-u</td><td>-u</td><td>=</td><td>-ě/-u</td><td>-em</td></tr>
+              <tr><td>suave<span>čaj, pokoj</span></td><td>-e</td><td>-i</td><td>=</td><td>-i</td><td>-em</td></tr>
+              <tr class="grp"><td colspan="6">Masculino animado</td></tr>
+              <tr><td>duro<span>kamarád, doktor</span></td><td>-a</td><td>-ovi</td><td>-a</td><td>-ovi</td><td>-em</td></tr>
+              <tr><td>suave<span>muž, lékař</span></td><td>-e</td><td>-i/-ovi</td><td>-e</td><td>-i/-ovi</td><td>-em</td></tr>
+              <tr><td>-a<span>kolega, táta</span></td><td>-y</td><td>-ovi</td><td>-u</td><td>-ovi</td><td>-ou</td></tr>
+              <tr class="grp"><td colspan="6">Neutro</td></tr>
+              <tr><td>-o<span>město, kino</span></td><td>-a</td><td>-u</td><td>=</td><td>-ě/-u</td><td>-em</td></tr>
+              <tr><td>-e / -ě<span>letiště, moře</span></td><td>-e</td><td>-i</td><td>=</td><td>-i</td><td>-em</td></tr>
+              <tr><td>-í<span>nádraží</span></td><td>-í</td><td>-í</td><td>=</td><td>-í</td><td>-ím</td></tr>
+              <tr><td>-e (crías)<span>kuře, rajče</span></td><td>-ete</td><td>-eti</td><td>=</td><td>-eti</td><td>-etem</td></tr>
+            </tbody>
+          </table></div>
+          <h3>-ě o -e</h3>
+          <p class="small">Después de <span class="cz">d, t, n, b, p, v, m, f</span> se escribe <span class="cz">-ě</span>: <span class="cz">vodě, poště, mámě</span>. Después de <span class="cz">l, s, z</span> va <span class="cz">-e</span>: <span class="cz">škole</span>. En masculino y neutro, tras <span class="cz">k, g, h, ch, r</span> casi siempre es <span class="cz">-u</span>: <span class="cz">v parku, o sýru</span>.</p>
+          <h3>La consonante cambia antes de -e</h3>
+          <div class="ref one">
+            <span>k → c<b>banka → v bance</b></span>
+            <span>h → z<b>Praha → v Praze</b></span>
+            <span>ch → š<b>střecha → na střeše</b></span>
+            <span>r → ř<b>sestra → o sestře</b></span>
+            <span>g → z<b>Olga → o Olze</b></span>
+            <span>ko → ce<b>mléko → v mléce</b></span>
+          </div>
+          <h3>La raíz también cambia</h3>
+          <div class="ref one">
+            <span>ů → o<b>stůl → stolu, dům → domu</b></span>
+            <span>la e desaparece<b>pes → psa</b></span>
+            <span>-ek → -ku<b>výsledek → výsledku</b></span>
+            <span>-en → -ne<b>týden → týdne</b></span>
+          </div>
+          <p class="small muted">Algunos masculinos inanimados hacen el genitivo en -a: <span class="cz">sýr → sýra, chléb → chleba</span>.</p>
         </div>
       </details>
     </div>
@@ -279,7 +337,7 @@ input[type=text],select{font:1rem var(--body);color:var(--ink);background:var(--
     </div>
 
     <div class="panel">
-      <h2>Chuleta</h2>
+      <h2>Acordeón</h2>
       <details class="sheet" open><summary>0–20 y decenas</summary><div>
         <div class="ref" id="refBasic"></div>
         <p class="small muted">De 21 a 99 se pegan las piezas: 45 = <span class="cz">čtyřicet pět</span>. 1 cambia según el género: <span class="cz">jeden</span> (m), <span class="cz">jedna</span> (f), <span class="cz">jedno</span> (n). 2: <span class="cz">dva</span> (m), <span class="cz">dvě</span> (f, n).</p>
