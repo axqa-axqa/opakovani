@@ -1,4 +1,4 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#526E4F"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Opakování"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Opakování</title>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="theme-color" content="#526E4F"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Opakování"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Opakování</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -12,17 +12,6 @@
   --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#1C201A; --surface:#252A22; --sunk:#181B16; --ink:#ECE6D8; --muted:#A6A696; --line:#373D31;
-  --accent:#A8C29F; --accent-ink:#18200F; --accent-soft:#2E3929;
-  --blue:#DDA9B2; --blue-soft:#3A2A2E;
-  --ok:#8DCDA9; --ok-soft:#1E382B; --warn:#E2B866; --warn-soft:#3A301E; --bad:#EE9C8F; --bad-soft:#40261F; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#1C201A; --surface:#252A22; --sunk:#181B16; --ink:#ECE6D8; --muted:#A6A696; --line:#373D31;
-  --accent:#A8C29F; --accent-ink:#18200F; --accent-soft:#2E3929;
-  --blue:#DDA9B2; --blue-soft:#3A2A2E;
-  --ok:#8DCDA9; --ok-soft:#1E382B; --warn:#E2B866; --warn-soft:#3A301E; --bad:#EE9C8F; --bad-soft:#40261F; color-scheme:dark}
-
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 56px}
@@ -146,6 +135,34 @@ input[type=text],select{font:1rem var(--body);color:var(--ink);background:var(--
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .settings{display:grid;grid-template-columns:1fr;gap:10px}
 .settings label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* Pet */
+.petbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.petbox>svg{width:120px;height:120px;display:block}
+.petbox .ghost{opacity:.13}
+@media (prefers-reduced-motion:no-preference){
+  .petbox .new{animation:petIn 1.4s ease-out both}
+  @keyframes petIn{from{opacity:0}}
+  .petbox .pk-tail{transform-box:fill-box;transform-origin:20% 100%;animation:wag 3.2s ease-in-out infinite}
+  @keyframes wag{50%{transform:rotate(4deg)}}
+  .petbox .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+  @keyframes sway{50%{transform:rotate(1.2deg)}}
+  .petbox .zz{animation:zz 2.6s ease-in-out infinite}
+  @keyframes zz{50%{transform:translateY(-2px);opacity:.6}}
+  .petbox .twinkle,.petbox .beat{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}
+  @keyframes tw{50%{transform:scale(.8);opacity:.7}}
+  .petbox .petal{animation:fall 6s linear infinite}
+  @keyframes fall{to{transform:translateY(10px);opacity:0}}
+}
+.petbox .pname{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.2}
+.petbox .say{font-size:1rem;font-weight:600;color:var(--accent)}
+.petbox .say small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.petbox .meter{height:8px;background:var(--sunk);border-radius:9px;overflow:hidden;margin-top:6px}
+.petbox .meter span{display:block;height:100%;background:var(--accent);border-radius:9px}
+.petbox .grew{font-weight:600;color:var(--blue)}
+.petpick{display:flex;flex-direction:column;gap:10px;grid-column:1/-1}
+.petpick .opts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.petpick button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font:600 1rem var(--body);color:var(--ink)}
+.petpick svg{width:96px;height:96px;display:block}
 @media (prefers-reduced-motion:reduce){.progressbar span{transition:none}}
 </style>
 
@@ -153,7 +170,7 @@ input[type=text],select{font:1rem var(--body);color:var(--ink);background:var(--
   <header class="top">
     <div style="display:flex;flex-direction:column;gap:2px">
       <span class="date" id="czDate">neděle 8. listopadu</span>
-      <h1 style="display:flex;align-items:center;gap:10px"><img src="logo.svg" alt="" style="height:36px;width:auto">Opakování</h1>
+      <h1>Opakování</h1>
     </div>
     <span class="chip" id="saveChip"><i></i><span>Cargando…</span></span>
   </header>
@@ -168,6 +185,7 @@ input[type=text],select{font:1rem var(--body);color:var(--ink);background:var(--
 
   <!-- HOY -->
   <section id="dnes" data-panel>
+    <div class="petbox" id="pet"></div>
     <div class="counts">
       <div class="count"><span class="label">Nuevas</span><b id="cNew">0</b></div>
       <div class="count"><span class="label">Repasos</span><b id="cDue">0</b></div>
@@ -399,6 +417,12 @@ input[type=text],select{font:1rem var(--body);color:var(--ink);background:var(--
         </label>
         <label class="switch" style="justify-content:space-between">Escribir la respuesta en tarjetas español → checo
           <input type="checkbox" id="setType">
+        </label>
+        <label>Mascota
+          <select id="setPet"><option value="pako">Pako</option><option value="plant">Planta</option></select>
+        </label>
+        <label>Nombre (opcional)
+          <input type="text" id="setPetName" placeholder="Opcional" maxlength="20" style="flex:0 1 180px">
         </label>
       </div>
     </div>
@@ -835,6 +859,21 @@ ponožky;calcetines;pl
 čepice;gorro;f
 šála;bufanda;f
 rukavice;guantes;pl`,
+"priroda|Naturaleza y plantas":`
+strom;árbol;m
+stromek;arbolito;m
+klíček;brote;m;gen. klíčku
+sazenice;plántula;f
+kvetoucí;en flor, floreciente;adj
+růst;crecer;v;roste = crece
+zalévat;regar;v;zalévám
+keř;arbusto;m
+tráva;pasto;f
+listí;hojas (follaje);n
+větev;rama;f;gen. větve
+kmen;tronco;m
+okvětní lístek;pétalo;m
+příroda;naturaleza;f`,
 "volno|Tiempo libre":`
 volný čas;tiempo libre;m
 kino;cine;n
@@ -866,7 +905,7 @@ var GLABEL={m:'m. inan.',ma:'m. anim.',f:'fem.',n:'neutro',pl:'plural',v:'verbo'
 
 /* ================= STATE + STORAGE ================= */
 var LSKEY='opakovani-v1';
-function fresh(){return {v:1,t:0,cards:{},log:{},newLog:{},gram:{},mine:[],settings:{newPerDay:10,dir:'both',type:false,off:[]}}}
+function fresh(){return {v:1,t:0,cards:{},log:{},newLog:{},gram:{},mine:[],hist:{},pet:null,settings:{newPerDay:10,dir:'both',type:false,off:[]}}}
 var state=fresh(), ref=null, mode='loading', writing=false, pending=false, timer=null;
 function loadLocal(){try{var s=localStorage.getItem(LSKEY);return s?JSON.parse(s):null}catch(e){return null}}
 function saveLocal(){try{localStorage.setItem(LSKEY,JSON.stringify(state))}catch(e){}}
@@ -1008,7 +1047,7 @@ function updateCounts(){
 function renderCard(){
   var el=document.getElementById('card');
   if(!session||session.day!==TODAY)buildSession();
-  updateCounts();
+  updateCounts();renderPet();
   var it=session.q[session.pos];
   if(!it){
     var extra=state.settings.newPerDay;
@@ -1066,7 +1105,7 @@ function grade(g){
   }
   if(g===0){var at=Math.min(session.q.length,session.pos+4);session.q.splice(at,0,{w:it.w,d:it.d,isNew:false})}
   session.pos++;session.revealed=false;session.typed=null;
-  save();renderCard();
+  snapshot();save();renderCard();
 }
 document.addEventListener('keydown',function(e){
   if(document.getElementById('dnes').hidden)return;
@@ -1401,10 +1440,123 @@ function renderProgress(){
   document.getElementById('setNew').value=String(state.settings.newPerDay);
   document.getElementById('setDir').value=state.settings.dir;
   document.getElementById('setType').checked=!!state.settings.type;
+  syncPetSettings();
 }
 document.getElementById('setNew').addEventListener('change',function(){state.settings.newPerDay=+this.value;save();session=null});
 document.getElementById('setDir').addEventListener('change',function(){state.settings.dir=this.value;save();session=null});
 document.getElementById('setType').addEventListener('change',function(){state.settings.type=this.checked;save();session=null});
+
+/* ================= HISTORY ================= */
+// Saves, once per day, how many words were seen and how many are solid (for future charts and the pet)
+function wordCounts(){
+  var W=allWords(),all=THEMES.reduce(function(a,t){return a.concat(t.words)},[]).concat(W.mine),seen=0,solid=0;
+  all.forEach(function(w){var s=strength(w);if(s>0||seenWord(w))seen++;if(s===2)solid++});
+  return {seen:seen,solid:solid};
+}
+function snapshot(){var c=wordCounts();state.hist[dayKey(TODAY)]=[c.seen,c.solid]}
+
+/* ================= PET ================= */
+// Points: 1 per word seen + 2 more when it becomes solid. Stages grow with points; the pet never shrinks or dies.
+var PET_STEPS=[0,10,40,100,200,350];
+var PET_NAMES={
+  pako:[['Háček','el háček'],['Céčko','la C'],['Hlava','la cabeza'],['Uši','las orejas'],['Tečka','el punto'],['Pako','¡Pako completo!']],
+  plant:[['Semínko','semilla'],['Klíček','brote'],['Sazenice','plántula'],['Stromek','arbolito'],['Strom','árbol'],['Kvetoucí strom','árbol en flor']]
+};
+// Pako, traced from the logo: drawn piece by piece as you progress
+var PAKO={"earR":"M321.3 29.0 321.0 31.3 324.3 33.7 334.3 33.7 335.3 32.7 338.3 32.7 339.3 31.7 348.3 31.7 349.3 30.7 352.3 30.7 353.3 29.7 357.3 29.7 358.3 28.7 360.3 28.7 361.3 27.7 364.3 27.7 367.3 25.7 370.3 25.7 371.3 24.7 373.3 24.7 374.0 25.3 374.0 26.3 373.0 27.3 373.0 30.3 372.0 31.3 372.0 33.3 370.0 36.3 370.0 38.3 369.0 39.3 369.0 41.3 368.0 42.3 368.0 46.3 367.0 47.3 367.0 50.3 366.0 51.3 366.0 55.3 365.0 56.3 365.0 70.3 364.0 71.3 364.0 73.3 367.3 76.7 368.3 76.7 369.0 78.3 378.3 87.7 379.3 87.7 379.7 83.3 380.7 82.3 380.7 72.3 381.7 71.3 381.7 69.3 382.7 68.3 382.7 63.3 383.7 62.3 383.7 57.3 384.7 56.3 384.7 51.3 385.7 50.3 385.7 48.3 386.7 47.3 386.7 44.3 387.7 43.3 387.7 40.3 388.7 39.3 388.7 36.3 389.7 35.3 389.7 33.3 390.7 32.3 390.7 29.3 391.7 28.3 391.7 26.3 392.7 25.3 392.7 21.3 393.7 20.3 393.7 14.3 392.3 13.0 387.3 13.0 382.3 16.0 378.3 16.0 375.3 18.0 372.3 18.0 367.3 21.0 364.3 21.0 363.3 22.0 361.3 22.0 358.3 24.0 352.3 24.0 351.3 25.0 349.3 25.0 348.3 26.0 343.3 26.0 342.3 27.0 337.3 27.0 336.3 28.0 328.3 28.0 327.3 29.0 325.7 28.3 324.3 29.0Z","earL":"M215.3 29.0 214.3 29.0 213.3 28.0 203.3 28.0 202.3 27.0 199.3 27.0 198.3 26.0 192.3 26.0 191.3 25.0 187.3 25.0 186.3 24.0 180.3 24.0 179.3 23.0 177.3 23.0 176.3 22.0 174.3 22.0 173.3 21.0 170.3 21.0 169.3 20.0 166.3 20.0 165.3 19.0 163.3 19.0 162.3 18.0 159.3 18.0 158.3 17.0 155.3 17.0 154.3 16.0 150.3 16.0 149.3 15.0 146.3 15.0 145.7 14.3 143.3 15.0 142.0 16.3 142.0 21.3 143.0 22.3 143.0 24.3 145.0 27.3 145.0 30.3 147.0 32.3 147.0 35.3 149.0 38.3 149.0 42.3 150.0 43.3 150.0 45.3 152.0 47.3 152.0 50.3 153.0 51.3 153.0 55.3 154.0 56.3 154.0 59.3 155.0 60.3 155.0 65.3 156.0 66.3 156.0 71.3 157.0 72.3 157.0 86.3 158.3 87.7 161.7 87.3 161.7 84.3 162.7 83.3 162.7 75.3 161.7 74.3 161.7 71.3 160.7 70.3 160.7 60.3 159.7 59.3 159.7 56.3 157.7 53.3 157.7 49.3 156.7 48.3 156.7 46.3 155.7 45.3 155.7 42.3 154.7 41.3 154.7 39.3 153.7 38.3 153.7 35.3 155.3 34.7 156.3 35.7 160.3 35.7 165.3 38.7 167.3 38.7 168.3 39.7 175.3 39.7 176.3 40.7 177.3 40.7 178.3 41.7 180.3 41.7 181.3 42.7 186.3 42.7 187.3 43.7 202.3 43.7 206.3 39.7 207.3 39.7 210.3 35.7 211.3 35.7 213.7 33.3Z","head":"M300.3 29.0 297.3 29.0 296.3 28.0 290.3 28.0 289.3 27.0 286.3 27.0 285.3 26.0 268.3 26.0 267.3 27.0 261.3 27.0 260.3 28.0 256.3 28.0 255.3 29.0 250.3 30.0 247.3 32.0 244.3 32.0 237.3 36.0 235.3 36.0 234.3 37.0 233.3 37.0 233.0 38.3 231.3 40.0 228.3 40.0 226.3 42.0 224.3 42.0 218.3 47.0 217.3 47.0 207.3 56.0 206.3 56.0 205.0 57.3 205.0 58.3 203.3 60.0 202.3 60.0 201.0 61.3 201.0 62.3 198.3 65.0 197.0 65.3 197.0 66.3 194.0 69.3 194.0 70.3 192.3 72.0 191.0 72.3 191.0 73.3 185.0 80.3 184.0 83.3 180.0 88.3 179.0 91.3 177.0 93.3 177.0 94.3 171.0 105.3 171.0 107.3 170.0 108.3 170.0 109.3 169.0 110.3 169.0 112.3 166.0 117.3 166.0 119.3 165.0 120.3 165.0 122.3 164.0 123.3 164.0 125.3 163.0 126.3 163.0 129.3 162.0 130.3 162.0 134.3 161.0 135.3 161.0 137.3 160.0 138.3 160.0 143.3 159.0 144.3 159.0 167.3 158.0 168.3 158.0 170.3 159.0 171.3 159.0 185.3 160.0 186.3 160.0 189.3 161.0 190.3 161.0 193.3 163.0 196.3 163.0 200.3 166.0 205.3 166.0 207.3 167.0 208.3 167.0 209.3 169.0 211.3 169.0 213.3 171.0 215.3 171.0 216.3 173.0 218.3 173.0 219.3 177.0 223.3 177.0 224.3 184.3 231.7 187.3 232.7 190.3 235.7 191.3 235.7 196.3 239.7 197.3 239.7 202.3 242.7 206.3 242.7 207.3 243.7 209.3 243.7 212.3 245.7 216.3 245.7 217.3 246.7 223.3 246.7 224.3 247.7 233.3 247.7 234.3 246.7 239.3 246.7 240.3 245.7 247.3 245.7 250.3 243.7 254.3 243.7 257.3 241.7 259.3 241.7 260.3 240.7 262.3 240.7 265.3 238.7 267.3 238.7 271.3 235.7 276.3 233.7 278.3 231.7 280.3 231.7 282.3 229.7 283.3 229.7 285.3 227.7 286.3 227.7 288.3 225.7 289.3 225.7 292.3 222.7 293.3 222.7 299.3 215.7 300.3 215.7 302.3 213.7 303.3 213.7 303.7 212.3 312.7 202.3 312.7 201.3 314.3 199.7 315.7 199.3 315.7 198.3 318.7 195.3 318.7 194.3 324.7 186.3 326.7 181.3 328.7 179.3 328.7 177.3 330.7 175.3 330.7 174.3 336.7 163.3 336.7 160.3 338.7 158.3 338.7 154.3 340.7 152.3 340.7 149.3 341.7 148.3 341.7 146.3 342.7 145.3 342.7 143.3 343.7 142.3 343.7 139.3 344.7 138.3 344.7 134.3 345.7 133.3 345.7 128.3 346.7 127.3 346.7 119.3 347.7 118.3 347.7 97.3 346.7 96.3 346.7 93.3 345.7 92.3 345.7 88.3 344.7 87.3 344.7 81.3 343.7 80.3 342.7 75.3 339.7 70.3 339.7 68.3 336.7 64.3 336.7 62.3 335.7 61.3 333.7 56.3 331.7 54.3 331.7 53.3 329.7 51.3 329.7 50.3 326.7 47.3 326.7 46.3 323.3 43.0 322.3 43.0 320.3 40.0 319.3 40.0 313.3 35.0 312.3 35.0 311.3 34.0 309.3 34.0Z M292.3 41.7 295.3 43.7 297.3 43.7 298.3 44.7 301.3 45.7 303.3 47.7 304.3 47.7 306.3 49.7 307.3 49.7 310.3 52.7 311.3 52.7 313.0 54.3 313.0 55.3 314.3 55.7 321.0 63.3 321.0 64.3 325.0 69.3 325.0 70.3 326.0 71.3 326.0 73.3 329.0 77.3 329.0 80.3 330.0 81.3 330.0 83.3 331.0 84.3 331.0 85.3 332.0 86.3 332.0 88.3 333.0 89.3 333.0 99.3 334.0 100.3 334.0 122.3 333.0 123.3 333.0 133.3 331.0 136.3 331.0 140.3 330.0 141.3 330.0 143.3 329.0 144.3 329.0 151.3 327.3 152.0 326.0 154.3 325.0 159.3 324.0 160.3 324.0 161.3 323.0 162.3 323.0 163.3 317.0 174.3 317.0 176.3 313.0 181.3 313.0 183.3 310.0 186.3 310.0 187.3 305.0 193.3 305.0 195.3 303.3 197.0 302.3 197.0 301.0 198.3 301.0 199.3 283.3 216.0 282.3 216.0 280.3 218.0 277.3 219.0 275.3 221.0 270.3 223.0 269.3 225.0 268.3 225.0 267.3 226.0 264.3 226.0 259.3 229.0 257.3 229.0 256.3 230.0 255.3 230.0 254.3 231.0 252.3 231.0 251.3 232.0 247.3 232.0 246.3 233.0 243.3 233.0 242.3 234.0 222.3 234.0 221.3 233.0 218.3 233.0 217.3 232.0 213.3 232.0 204.3 227.0 202.3 227.0 199.3 224.0 198.3 224.0 185.7 211.3 185.7 210.3 181.7 205.3 181.7 204.3 177.7 197.3 177.7 195.3 176.7 194.3 176.7 193.3 175.7 192.3 175.7 190.3 174.7 189.3 174.7 186.3 172.7 183.3 172.7 175.3 171.7 174.3 171.7 148.3 172.7 147.3 172.7 137.3 174.7 135.3 174.7 130.3 176.7 127.3 176.7 125.3 177.7 124.3 177.7 121.3 178.7 120.3 179.7 115.3 180.7 114.3 180.7 113.3 181.7 112.3 181.7 111.3 182.7 110.3 182.7 109.3 183.7 108.3 183.7 107.3 184.7 106.3 184.7 105.3 185.7 104.3 188.7 97.3 190.7 95.3 190.7 93.3 193.7 90.3 193.7 88.3 196.7 85.3 196.7 84.3 200.7 80.3 201.7 77.3 203.3 76.7 205.7 74.3 205.7 73.3 207.3 71.7 208.3 71.7 208.7 70.3 215.3 63.7 216.3 63.7 225.3 55.7 226.3 55.7 234.3 49.7 236.3 49.7 238.3 47.7 240.3 47.7 246.3 43.7 249.3 43.7 250.3 42.7 253.3 42.7 254.3 41.7 256.3 41.7 257.3 40.7 259.3 40.7 260.3 39.7 286.3 39.7 289.3 41.7Z","hacek":"M291.3 147.0 290.3 147.0 287.0 150.3 287.0 151.3 281.0 157.3 281.0 158.3 277.0 162.3 277.0 163.3 275.3 164.0 273.0 166.3 273.0 167.3 263.0 177.3 263.0 179.3 263.7 179.3 268.3 174.7 269.3 174.7 276.3 167.7 277.3 167.7 277.7 166.3 279.3 164.7 280.3 164.7 285.3 159.7 286.3 159.7 292.7 153.3 292.7 152.3 293.7 151.3 293.7 149.3Z M229.7 140.3 227.3 141.0 224.3 144.0 221.3 145.0 217.0 149.3 217.0 173.3 218.0 174.3 218.0 183.3 219.0 184.3 219.0 195.3 220.0 196.3 220.0 201.3 221.0 202.3 221.0 207.3 220.3 208.7 221.0 209.3 221.3 215.7 225.3 215.7 229.3 211.7 230.3 211.7 234.3 207.7 235.3 207.7 245.7 197.3 245.7 196.0 247.3 195.7 252.7 190.3 252.7 189.0 254.3 188.7 260.3 182.7 260.3 182.0 259.3 182.0 255.3 186.0 254.3 186.0 253.0 187.3 253.0 188.7 251.3 189.0 247.0 193.3 247.0 194.3 245.7 196.0 244.3 196.0 242.3 198.0 241.3 198.0 237.3 202.0 236.3 202.0 235.3 203.0 233.3 203.0 232.7 202.3 232.7 201.3 231.7 200.3 231.7 198.3 230.7 197.3 230.7 148.3 229.7 147.3 229.7 145.3 230.7 144.3 230.7 141.3Z","tail":"M444.3 219.0 442.3 219.0 439.3 217.0 431.3 217.0 430.3 218.0 428.3 218.0 424.3 221.0 423.3 221.0 413.0 231.3 412.0 234.3 409.0 237.3 409.0 238.3 406.0 242.3 404.0 247.3 402.0 249.3 402.0 250.3 401.0 251.3 401.0 252.3 400.0 253.3 400.0 254.3 399.0 255.3 399.0 256.3 398.0 257.3 398.0 258.3 397.0 259.3 397.0 260.3 396.0 261.3 393.0 268.3 391.0 270.3 391.0 271.3 388.0 276.3 388.0 278.3 386.0 280.3 386.0 281.3 385.0 282.3 382.0 289.3 380.0 291.3 377.0 298.3 373.0 303.3 373.0 304.3 370.0 308.3 369.0 311.3 367.0 313.3 367.0 314.3 365.0 316.3 365.0 317.3 363.0 319.3 363.0 320.3 361.0 322.3 361.0 323.3 359.0 325.3 359.0 326.3 357.0 328.3 357.0 329.3 355.0 331.3 355.0 332.3 352.0 335.3 352.0 336.3 349.0 339.3 349.0 340.3 344.0 346.3 344.0 350.3 345.3 351.7 346.7 351.3 346.7 350.3 356.7 340.3 356.7 339.3 379.3 316.7 380.3 316.7 395.3 302.7 396.3 302.7 400.3 298.7 401.3 298.7 405.3 294.7 406.3 294.7 408.7 292.3 409.3 290.7 412.3 289.7 420.3 282.7 421.3 282.7 429.3 275.7 430.3 275.7 437.3 268.7 438.3 268.7 440.7 266.3 440.7 265.3 445.7 260.3 445.7 259.3 447.7 257.3 447.7 256.3 451.7 249.3 451.7 247.3 452.7 246.3 452.7 241.3 453.7 240.3 453.7 234.3 452.7 233.3 452.7 230.3 451.7 229.3 449.7 224.3Z M440.3 223.7 444.0 228.3 444.0 234.3 443.0 235.3 443.0 237.3 442.0 238.3 441.0 241.3 439.0 243.3 439.0 244.3 434.0 249.3 434.0 250.3 428.3 256.0 427.3 256.0 406.0 277.3 406.0 278.3 404.3 279.0 397.0 286.3 397.0 287.3 388.0 296.3 388.0 297.3 374.3 311.7 374.0 311.0 375.7 309.3 376.7 306.3 379.7 302.3 379.7 300.3 382.7 297.3 384.7 292.3 386.7 290.3 388.7 285.3 390.7 283.3 390.7 281.3 392.7 279.3 395.7 272.3 397.7 270.3 400.7 263.3 402.7 261.3 402.7 260.3 403.7 259.3 406.7 252.3 408.7 250.3 408.7 248.3 412.7 243.3 412.7 242.3 415.7 238.3 415.7 237.3 418.7 234.3 418.7 233.3 425.3 226.7 426.3 226.7 431.3 222.7 438.3 222.7 439.3 223.7Z","body":"M303.7 271.3 300.3 268.0 299.3 268.0 298.3 267.0 297.3 267.0 296.3 266.0 295.3 266.0 284.3 260.0 282.3 260.0 279.3 258.0 277.3 258.0 276.3 257.0 274.3 257.0 273.3 256.0 271.3 256.0 270.3 255.0 268.3 255.0 267.3 254.0 264.3 254.0 263.3 253.0 259.3 253.0 258.3 252.0 254.3 252.0 253.3 251.0 248.3 251.0 247.3 250.0 221.3 250.0 220.3 249.0 217.3 249.0 216.3 248.0 198.3 248.0 197.3 249.0 192.3 249.0 191.3 250.0 184.3 250.0 183.3 251.0 180.3 251.0 179.3 252.0 175.3 252.0 174.3 253.0 172.3 253.0 171.3 254.0 169.3 254.0 168.3 255.0 165.3 255.0 164.3 256.0 162.3 256.0 161.3 257.0 156.3 258.0 151.3 261.0 149.3 261.0 147.3 263.0 142.3 264.0 140.3 266.0 139.3 266.0 138.3 267.0 136.3 267.0 134.3 269.0 129.3 271.0 124.3 275.0 121.3 276.0 119.3 278.0 118.3 278.0 116.3 280.0 115.3 280.0 111.3 284.0 110.3 284.0 108.3 286.0 107.3 286.0 103.3 291.0 100.3 292.0 98.3 295.0 97.3 295.0 92.3 300.0 91.3 300.0 89.0 302.3 89.0 303.3 87.3 305.0 86.3 305.0 82.0 309.3 82.0 310.3 80.3 312.0 79.0 312.3 79.0 313.3 73.0 319.3 73.0 320.3 69.0 324.3 69.0 325.3 62.0 332.3 62.0 333.3 60.0 335.3 60.0 336.3 57.0 339.3 56.0 342.3 49.0 350.3 49.0 351.3 46.0 355.3 45.0 358.3 42.0 361.3 41.0 364.3 39.0 366.3 39.0 367.3 34.0 376.3 34.0 378.3 31.0 381.3 31.0 382.3 30.0 383.3 30.0 385.3 25.0 394.3 25.0 397.3 22.0 402.3 22.0 404.3 21.0 405.3 21.0 407.3 19.0 410.3 19.0 413.3 18.0 414.3 18.0 416.3 17.0 417.3 17.0 419.3 16.0 420.3 16.0 424.3 15.0 425.3 15.0 430.3 14.0 431.3 14.0 435.3 13.0 436.3 13.0 450.3 12.0 451.3 12.0 455.3 13.0 456.3 13.0 468.3 14.0 469.3 14.0 471.3 15.0 472.3 15.0 476.3 17.0 479.3 17.0 481.3 19.0 484.3 19.0 486.3 21.0 488.3 23.0 493.3 26.0 496.3 26.0 497.3 33.3 504.7 34.3 504.7 37.3 507.7 40.3 508.7 42.3 510.7 43.3 510.7 52.3 515.7 54.3 515.7 57.3 517.7 61.3 517.7 64.3 519.7 72.3 519.7 75.3 521.7 81.3 521.7 82.3 522.7 99.3 522.7 100.3 523.7 101.3 523.7 102.3 522.7 120.3 522.7 121.3 521.7 131.3 521.7 132.3 520.7 136.3 520.7 137.3 519.7 143.3 519.7 144.3 518.7 147.3 518.7 148.3 517.7 152.3 517.7 153.3 516.7 156.3 516.7 157.3 515.7 160.3 515.7 163.3 513.7 167.3 513.7 170.3 511.7 172.3 511.7 173.3 510.7 175.3 510.7 176.3 509.7 181.3 508.7 184.3 506.7 186.3 506.7 187.3 505.7 188.3 505.7 189.3 504.7 190.3 504.7 191.3 503.7 192.3 503.7 193.3 502.7 194.3 502.7 195.3 501.7 202.3 498.7 204.3 496.7 206.3 496.7 207.3 495.7 208.3 495.7 210.3 493.7 211.3 493.7 213.3 491.7 216.3 490.7 219.3 487.7 222.3 486.7 228.3 481.7 229.3 481.7 231.3 479.7 232.3 479.7 237.3 474.7 238.3 474.7 238.7 473.3 240.3 472.7 260.7 452.3 260.7 451.3 268.7 442.3 268.7 441.3 270.7 439.3 271.7 436.3 273.7 435.3 273.7 434.3 278.7 425.3 278.7 414.3 277.3 413.0 276.3 413.0 273.0 416.3 273.0 417.3 270.0 420.3 270.0 421.3 267.0 424.3 267.0 425.3 263.0 429.3 263.0 430.3 259.0 434.3 259.0 435.3 253.0 441.3 253.0 442.3 243.0 452.3 243.0 453.3 236.3 460.0 235.3 460.0 231.3 465.0 230.3 465.0 223.3 472.0 222.3 472.0 222.0 473.3 220.3 475.0 219.3 475.0 216.3 478.0 215.3 478.0 211.3 482.0 210.3 482.0 206.3 486.0 205.3 486.0 203.3 488.0 202.3 488.0 199.3 491.0 198.3 491.0 196.3 493.0 191.3 495.0 188.3 498.0 186.3 498.0 185.3 499.0 180.3 501.0 178.3 503.0 177.3 503.0 176.3 504.0 174.3 504.0 172.3 506.0 170.3 506.0 169.3 507.0 167.3 507.0 164.3 509.0 159.3 510.0 154.3 513.0 151.3 513.0 150.3 514.0 146.3 514.0 145.3 515.0 143.3 515.0 142.3 516.0 138.3 516.0 135.3 518.0 125.3 518.0 124.3 519.0 121.3 519.0 120.3 520.0 89.3 520.0 88.3 519.0 82.3 519.0 81.3 518.0 74.3 518.0 72.3 516.0 69.3 516.0 68.3 515.0 66.3 515.0 65.3 514.0 58.3 511.0 47.7 502.3 47.7 501.3 44.7 498.3 43.7 495.3 40.7 491.3 40.7 488.3 38.7 486.3 38.7 481.3 37.7 480.3 37.7 451.3 38.7 450.3 38.7 446.3 39.7 445.3 39.7 441.3 40.7 440.3 40.7 434.3 42.7 431.3 42.7 428.3 43.7 427.3 43.7 424.3 45.7 421.3 45.7 418.3 47.7 415.3 48.7 410.3 50.7 407.3 50.7 405.3 52.7 402.3 52.7 400.3 57.7 391.3 57.7 389.3 63.7 378.3 63.7 376.3 65.7 375.3 68.7 368.3 70.7 366.3 70.7 365.3 72.7 362.3 72.7 360.3 74.7 359.3 74.7 358.3 76.7 356.3 76.7 355.3 78.7 353.3 78.7 352.3 80.7 350.3 80.7 349.3 82.7 347.3 82.7 346.3 84.7 344.3 84.7 343.3 86.7 341.3 86.7 340.3 89.7 337.3 89.7 336.3 91.7 334.3 91.7 333.3 95.7 329.3 95.7 328.3 98.7 325.3 98.7 324.3 103.7 319.3 103.7 318.3 108.7 313.3 108.7 312.3 116.7 304.3 116.7 303.3 121.7 298.3 121.7 297.3 123.3 296.7 135.3 284.7 136.3 284.7 141.3 279.7 142.3 279.7 145.3 276.7 146.3 276.7 152.3 271.7 155.3 270.7 160.3 266.7 163.3 265.7 165.3 263.7 166.3 263.7 177.3 257.7 179.3 257.7 182.3 255.7 184.3 255.7 185.3 254.7 187.3 254.7 188.3 253.7 192.3 253.7 193.3 252.7 195.3 252.7 196.3 251.7 225.3 251.7 226.3 252.7 231.3 252.7 232.3 253.7 238.3 253.7 241.3 255.7 243.3 255.7 244.3 256.7 246.3 256.7 247.3 257.7 252.3 258.7 256.3 261.7 259.3 262.7 261.3 264.7 263.3 264.7 264.0 266.3 267.3 269.7 269.0 270.3 269.0 271.3 273.0 275.3 273.0 276.3 277.0 281.3 277.0 283.3 279.0 286.3 279.0 288.3 280.0 289.3 280.0 291.3 281.0 292.3 281.0 298.3 282.0 299.3 282.0 314.3 281.0 315.3 281.0 324.3 283.7 322.3 283.7 321.3 285.7 318.3 285.7 316.3 287.7 313.3 288.7 308.3 291.7 303.3 291.7 301.3 292.7 300.3 292.7 299.3 293.7 298.3 293.7 296.3 296.7 291.3 296.7 289.3 299.7 285.3 299.7 283.3 300.7 282.3 301.7 279.3 304.7 275.3 304.7 273.3 303.7 272.3Z","dot":"M312.3 363.0 311.3 364.0 309.3 364.0 308.3 365.0 305.3 366.0 305.0 367.3 303.3 368.0 299.0 373.3 299.0 374.3 297.0 377.3 297.0 380.3 296.0 381.3 296.0 391.3 297.0 392.3 297.0 395.3 298.0 396.3 299.0 399.3 301.0 401.3 301.0 402.3 305.3 406.7 306.3 406.7 309.3 408.7 320.3 408.7 321.3 407.7 322.3 407.7 325.3 404.7 326.3 404.7 328.7 402.3 328.7 401.3 330.7 399.3 330.7 398.3 332.7 395.3 332.7 393.3 333.7 392.3 333.7 380.3 332.7 379.3 332.7 376.3 329.7 372.3 329.7 371.3 323.3 365.0 322.3 365.0 321.3 364.0 318.3 364.0 317.3 363.0Z M320.3 368.7 325.0 372.3 325.0 373.3 326.0 374.3 326.0 377.3 321.0 383.3 321.0 384.3 311.0 395.3 311.0 396.3 307.3 400.0 305.3 400.0 301.7 396.3 301.7 394.3 300.7 393.3 300.7 390.3 299.7 389.3 299.7 385.3 300.7 384.3 300.7 380.3 301.7 379.3 302.7 376.3 304.7 374.3 304.7 373.3 309.3 369.7 310.3 369.7 311.3 368.7 313.3 368.7 314.3 367.7 316.3 367.7 317.3 368.7Z"};
+var PAKO_ORDER=['hacek','body','head','earL','earR','dot','tail'];
+var PAKO_STAGE={hacek:0,body:1,head:2,earL:3,earR:3,dot:4,tail:5};
+var CREAM='#F4EFE4';
+function petPoints(){var c=wordCounts();return c.seen+2*c.solid}
+function petStage(p){var s=0;PET_STEPS.forEach(function(t,i){if(p>=t)s=i});return s}
+function lastStudy(){var d=TODAY;for(var i=0;i<400;i++){if(state.log[dayKey(d-i)])return d-i}return null}
+function petMood(){
+  var ls=lastStudy();
+  if(ls===null)return 'idle';
+  if(ls<TODAY-1)return 'sleep';
+  if(ls===TODAY)return (session&&session.pos>=session.q.length)?'done':'happy';
+  return 'idle';
+}
+function karet(n){return n===1?'1 kartu':(n>=2&&n<=4)?n+' karty':n+' karet'}
+function petKind(){var k=state.pet&&state.pet.kind;return k==='tree'||k==='plant'?'plant':'pako'}
+
+function leaf(x,y,len,ang,extra){var w=len*.3;return '<path class="lf'+(extra||'')+'" transform="translate('+x+' '+y+') rotate('+ang+')" d="M0 0C'+(len*.3)+' '+(-w)+' '+(len*.75)+' '+(-w*.9)+' '+len+' 0C'+(len*.75)+' '+(w*.9)+' '+(len*.3)+' '+w+' 0 0Z" fill="'+CREAM+'"/>'}
+function flower(x,y){var s='<g transform="translate('+x+' '+y+')">';for(var i=0;i<5;i++){var a=i*72*Math.PI/180;s+='<circle cx="'+(Math.cos(a)*2.4).toFixed(2)+'" cy="'+(Math.sin(a)*2.4).toFixed(2)+'" r="1.7" fill="#E9C9CE"/>'}return s+'<circle r="1.2" fill="'+CREAM+'"/></g>'}
+
+function petSVG(kind,stage,mood,grew){
+  var night=mood==='sleep',bg=night?'#6C7F6A':'#9DB09A',band=night?'#8A9B86':'#C3CDBA';
+  var s='<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><rect width="120" height="120" rx="22" fill="'+bg+'"/><rect y="98" width="120" height="9" fill="'+band+'"/>';
+  // sky (Pako keeps its right side free for the ears and tail)
+  var L=kind==='pako';
+  if(night){s+='<path d="M22 12a9 9 0 1 0 9 13a7 7 0 1 1-9-13z" fill="none" stroke="'+CREAM+'" stroke-width="1.4"/>'+
+    '<circle cx="40" cy="10" r=".9" fill="'+CREAM+'"/><circle cx="12" cy="34" r=".7" fill="'+CREAM+'"/><circle cx="104" cy="30" r=".8" fill="'+CREAM+'"/>'+
+    '<g class="zz"><text x="'+(L?30:92)+'" y="'+(L?44:22)+'" font-family="Georgia,serif" font-style="italic" font-size="13" fill="'+CREAM+'">z</text><text x="'+(L?38:101)+'" y="'+(L?35:13)+'" font-family="Georgia,serif" font-style="italic" font-size="9" fill="'+CREAM+'">z</text></g>'}
+  else if(mood==='done'){s+='<path class="beat" d="M'+(L?22:100)+' 22c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z" fill="none" stroke="'+CREAM+'" stroke-width="1.5" stroke-linejoin="round"/>'}
+  else if(mood==='happy'){var X=L?20:100;s+='<path class="twinkle" d="M'+X+' 10v14M'+(X-7)+' 17h14M'+(X-3)+' 14l6 6M'+(X+3)+' 14l-6 6" stroke="'+CREAM+'" stroke-width="1.1" stroke-linecap="round"/>'}
+  if(kind==='pako'){
+    s+='<g transform="translate(25 6) scale(.17)">';
+    PAKO_ORDER.forEach(function(k){var st=PAKO_STAGE[k],on=st<=stage;
+      s+='<path class="pk pk-'+k+(on?'':' ghost')+(on&&grew&&st===stage?' new':'')+'" fill="'+CREAM+'" fill-rule="evenodd" d="'+PAKO[k]+'"/>'});
+    s+='</g>';
+  }else{
+    var g='';
+    if(stage===0){g+='<path d="M50 98c6-1.5 14-1.5 20 0" stroke="'+CREAM+'" stroke-width="1.2" fill="none" stroke-dasharray="1 3" stroke-linecap="round"/>'+
+      '<g transform="translate(60 103) rotate(-20)"><path d="M-6 0C-6-3.2 6-3.2 6 0C6 3.2-6 3.2-6 0Z" fill="none" stroke="'+CREAM+'" stroke-width="1.5"/><path d="M-3 0h5" stroke="'+CREAM+'" stroke-width="1" stroke-linecap="round"/></g>'}
+    else if(stage===1){g+='<path d="M60 98C60 90 58 84 61 78" stroke="'+CREAM+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+leaf(61,78,10,-155)+leaf(61,78,10,-25)}
+    else if(stage===2){g+='<path d="M60 98C61 88 57 80 60 70C62 63 60 58 61 54" stroke="'+CREAM+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+      leaf(59.5,86,11,-160)+leaf(60,80,12,-20)+leaf(60,70,12,-165)+leaf(60.5,64,13,-15)+leaf(61,54,10,-95)}
+    else{
+      var big=stage>=4,top=big?44:56;
+      g+='<path d="M'+(big?56:58)+' 98C'+(big?58:59)+' 84 '+(big?57:58)+' 72 60 '+top+'L'+(big?62:61)+' '+top+'C'+(big?63:62)+' 72 '+(big?62:61)+' 84 '+(big?64:62)+' 98Z" fill="'+CREAM+'"/>';
+      g+='<path d="M60 '+(top+14)+'C54 '+(top+8)+' 48 '+(top+6)+' 42 '+(top+2)+'M61 '+(top+10)+'C67 '+(top+4)+' 72 '+(top+2)+' 79 '+(top-2)+'" stroke="'+CREAM+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      var L=big?[[42,top+2,12,-170],[42,top+2,11,-120],[79,top-2,12,-10],[79,top-2,11,-60],[60,top,13,-95],[60,top,11,-130],[60,top,11,-55],[50,top+6,10,-140],[70,top+2,10,-40],[36,top+10,10,-160],[84,top+6,10,-20],[47,top-4,10,-110],[73,top-6,10,-70],[60,top-10,9,-90],[30,top+4,9,-150],[90,top,9,-30]]
+              :[[42,top+2,11,-160],[42,top+2,10,-115],[79,top-2,11,-20],[79,top-2,10,-65],[60,top,12,-95],[60,top,10,-135],[60,top,10,-50]];
+      g+='<g class="sway">'+L.map(function(l){return leaf(l[0],l[1],l[2],l[3])}).join('');
+      if(stage===5)[[46,top-8],[66,top-14],[80,top-8],[38,top],[56,top-4],[86,top+2],[72,top]].forEach(function(f){g+=flower(f[0],f[1])});
+      g+='</g>';
+      if(stage===5)g+='<g class="petal"><circle cx="92" cy="80" r="1.4" fill="#E9C9CE"/><circle cx="30" cy="88" r="1.2" fill="#E9C9CE"/></g>';
+    }
+    s+='<g class="'+(grew?'new':'')+'">'+g+'</g>';
+  }
+  return s+'</svg>';
+}
+
+var petGrew=null;
+function renderPet(){
+  var box=document.getElementById('pet');if(!box)return;
+  if(!state.pet){
+    box.innerHTML='<div class="petpick"><div><p class="pname">Elige tu compañero</p><p class="muted small">Pako se va dibujando conforme aprendes; la planta crece por etapas. Ninguno se marchita: si un día no estudias, solo se duerme.</p></div><div class="opts2"><button type="button" data-pick="pako">'+petSVG('pako',5,'happy')+'Pako</button><button type="button" data-pick="plant">'+petSVG('plant',4,'happy')+'Planta</button></div></div>';
+    [].forEach.call(box.querySelectorAll('[data-pick]'),function(b){
+      b.onclick=function(){state.pet={kind:b.dataset.pick,name:'',stage:petStage(petPoints())};save();renderPet();syncPetSettings()};
+    });
+    return;
+  }
+  var kind=petKind(),pts=petPoints(),st=petStage(pts),mood=petMood(),pt=state.pet;
+  if(pt.kind!==kind){pt.kind=kind}
+  if(st>(pt.stage||0)){pt.stage=st;petGrew=st;save()}
+  var nm=PET_NAMES[kind][st],next=PET_STEPS[st+1];
+  var title=pt.name||(kind==='pako'?'Pako':nm[0]);
+  var due=session?session.q.slice(session.pos).length:0;
+  var say=mood==='sleep'?['Zzz… Chybíš mi.','Zzz… te extraño.']:
+    mood==='done'?['Výborně! Dnes hotovo.','¡Excelente! Hoy terminaste.']:
+    mood==='happy'?['Jen tak dál! Ještě '+karet(due)+'.','¡Sigue así! Faltan '+due+' tarjetas.']:
+    (!lastStudy()?['Ahoj! Začneme?','¡Hola! ¿Empezamos?']:['Ahoj! Dnes máš '+karet(due)+'.','¡Hola! Hoy tienes '+due+' tarjetas.']);
+  if(mood==='sleep'&&due===0)say=['Zzz…','Zzz…'];
+  var nextName=next?PET_NAMES[kind][st+1]:null;
+  var meter=next?'<div class="meter" aria-hidden="true"><span style="width:'+Math.round((pts-PET_STEPS[st])/(next-PET_STEPS[st])*100)+'%"></span></div><p class="small muted">Faltan '+(next-pts)+' puntos para «'+nextName[0]+'» ('+nextName[1]+')</p>':'<p class="small muted">¡Etapa final! '+pts+' puntos</p>';
+  var sub=kind==='pako'?(st<5?'Se está dibujando: '+nm[0]+' · '+nm[1]:'¡Completo!'):nm[0]+' · '+nm[1];
+  box.innerHTML=petSVG(kind,st,mood,petGrew===st)+'<div style="display:flex;flex-direction:column;gap:4px;min-width:0">'+
+    '<p class="pname">'+esc(title)+'</p><p class="small muted">'+esc(sub)+' · etapa '+(st+1)+' de 6</p>'+
+    (petGrew===st?'<p class="grew">¡Creció! Ahora: «'+esc(nm[0])+'» ('+esc(nm[1])+').</p>':'')+
+    '<p class="say">'+esc(say[0])+'<small>'+esc(say[1])+'</small></p>'+meter+'</div>';
+}
+function syncPetSettings(){
+  document.getElementById('setPet').value=petKind();
+  document.getElementById('setPetName').value=(state.pet&&state.pet.name)||'';
+}
+function ensurePet(){if(!state.pet)state.pet={kind:'pako',name:'',stage:petStage(petPoints())}}
+document.getElementById('setPet').addEventListener('change',function(){ensurePet();state.pet.kind=this.value;save()});
+document.getElementById('setPetName').addEventListener('change',function(){ensurePet();state.pet.name=this.value.trim().slice(0,20);save()});
 
 /* ================= TABS ================= */
 var tabs=[].slice.call(document.querySelectorAll('nav button'));
