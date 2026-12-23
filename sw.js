@@ -1,6 +1,6 @@
 // Guarda la app para usarla sin internet.
 // La página se pide primero a internet (así ves tus ediciones de GitHub) y, si no hay conexión, se usa la copia guardada.
-const CACHE = 'opakovani-v1';
+const CACHE = 'opakovani-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
