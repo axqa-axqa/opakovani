@@ -1,27 +1,27 @@
-<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#C42032"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Opakování"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Opakování</title>
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#526E4F"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Opakování"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Opakování</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: phone-first single column; sticky tab bar; one big flashcard as the hero of "Hoy"; tram-red accent, ink-blue neutrals */
+/* Layout: phone-first single column; sticky tab bar; one big flashcard as the hero of "Hoy"; cream base, sage accent, dusty-rose answers */
 :root{
-  --bg:#EEF1F6; --surface:#FFFFFF; --sunk:#E3E8F0; --ink:#141B33; --muted:#5A6482; --line:#D3DAE6;
-  --accent:#C42032; --accent-ink:#FFFFFF; --accent-soft:#FBE3E5;
-  --blue:#2A4C9E; --blue-soft:#E2E9F8;
-  --ok:#1C7A4A; --ok-soft:#DFF2E7; --warn:#A8620F; --warn-soft:#FBEED8; --bad:#B23440; --bad-soft:#FBE4E6;
+  /* crema */ --bg:#F4EFE4; --surface:#FBF8F1; --sunk:#EBE4D5; --ink:#2C3127; --muted:#6B6E5F; --line:#DCD4C2;
+  /* verde salvia */ --accent:#526E4F; --accent-ink:#FFFFFF; --accent-soft:#E9EEE2;
+  /* rosa palo oscuro (respuestas) */ --blue:#8A4F5C; --blue-soft:#F1E2E2;
+  --ok:#2F7457; --ok-soft:#DDEDE3; --warn:#86590F; --warn-soft:#F6ECD6; --bad:#A8453B; --bad-soft:#F6E0DA;
   --display:"Familjen Grotesk",ui-sans-serif,system-ui,sans-serif;
   --body:"Source Sans 3",ui-sans-serif,system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F1426; --surface:#171E36; --sunk:#111830; --ink:#E8ECF7; --muted:#9AA3C0; --line:#2A3354;
-  --accent:#FF5A68; --accent-ink:#1A0508; --accent-soft:#3D1A22;
-  --blue:#8EAAF5; --blue-soft:#1F2C55;
-  --ok:#6BD49B; --ok-soft:#16362A; --warn:#F2B35C; --warn-soft:#3A2B15; --bad:#F38A93; --bad-soft:#3E1C24; color-scheme:dark}}
+  --bg:#1C201A; --surface:#252A22; --sunk:#181B16; --ink:#ECE6D8; --muted:#A6A696; --line:#373D31;
+  --accent:#A8C29F; --accent-ink:#18200F; --accent-soft:#2E3929;
+  --blue:#DDA9B2; --blue-soft:#3A2A2E;
+  --ok:#8DCDA9; --ok-soft:#1E382B; --warn:#E2B866; --warn-soft:#3A301E; --bad:#EE9C8F; --bad-soft:#40261F; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0F1426; --surface:#171E36; --sunk:#111830; --ink:#E8ECF7; --muted:#9AA3C0; --line:#2A3354;
-  --accent:#FF5A68; --accent-ink:#1A0508; --accent-soft:#3D1A22;
-  --blue:#8EAAF5; --blue-soft:#1F2C55;
-  --ok:#6BD49B; --ok-soft:#16362A; --warn:#F2B35C; --warn-soft:#3A2B15; --bad:#F38A93; --bad-soft:#3E1C24; color-scheme:dark}
+  --bg:#1C201A; --surface:#252A22; --sunk:#181B16; --ink:#ECE6D8; --muted:#A6A696; --line:#373D31;
+  --accent:#A8C29F; --accent-ink:#18200F; --accent-soft:#2E3929;
+  --blue:#DDA9B2; --blue-soft:#3A2A2E;
+  --ok:#8DCDA9; --ok-soft:#1E382B; --warn:#E2B866; --warn-soft:#3A301E; --bad:#EE9C8F; --bad-soft:#40261F; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
